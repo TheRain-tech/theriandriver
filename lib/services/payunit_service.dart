@@ -50,21 +50,17 @@ class PayUnitService {
     if (uid == null) {
       throw StateError('Sign in before topping up your commission wallet.');
     }
-    try {
-      final response = await _apiClient.post(
-        '/api/driver-payroll/$uid/commission-wallet/deposits',
-        body: {'method': method, 'amount': amount, 'phoneNumber': phoneNumber},
-        idempotencyKey: idempotencyKey,
-      );
-      final data = response is Map<String, dynamic>
-          ? (response['data'] is Map
-                ? Map<String, dynamic>.from(response['data'] as Map)
-                : response)
-          : <String, dynamic>{};
-      return PayUnitPaymentSession.fromMap(data);
-    } on ApiException catch (error) {
-      throw StateError(error.message);
-    }
+    final response = await _apiClient.post(
+      '/api/driver-payroll/$uid/commission-wallet/deposits',
+      body: {'method': method, 'amount': amount, 'phoneNumber': phoneNumber},
+      idempotencyKey: idempotencyKey,
+    );
+    final data = response is Map<String, dynamic>
+        ? (response['data'] is Map
+              ? Map<String, dynamic>.from(response['data'] as Map)
+              : response)
+        : <String, dynamic>{};
+    return PayUnitPaymentSession.fromMap(data);
   }
 
   Future<String> paymentStatus(String paymentId) async {

@@ -194,6 +194,9 @@ class _VerificationReviewSubmitScreenState
   Widget build(BuildContext context) {
     final draft = RegistrationDraftService.instance.value;
     final copy = DriverCopy.of(context);
+    final payoutLabel = draft.payoutProvider.trim().toLowerCase() == 'payunit'
+        ? copy.t('Digital payment account', 'Compte de paiement numérique')
+        : draft.payoutProvider;
     final groups = <(String, IconData, List<(String, String, String)>)>[
       (
         'Account',
@@ -241,7 +244,7 @@ class _VerificationReviewSubmitScreenState
             copy.t('Receiving account', 'Compte de réception des paiements'),
             draft.payoutAccountNumber.isEmpty
                 ? 'Missing'
-                : '${draft.payoutProvider} - ${draft.payoutAccountNumber}',
+                : '$payoutLabel - ${draft.payoutAccountNumber}',
             RouteNames.profileSetup,
           ),
         ],
